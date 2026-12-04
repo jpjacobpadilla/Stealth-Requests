@@ -15,13 +15,16 @@ authors = [
 keywords = ["HTTP", "requests", "scraping", "browser"]
 urls = { "Homepage" = "https://github.com/jpjacobpadilla/Stealth-Requests" }
 
-dependencies = ["curl_cffi>=0.14.0"]
+dependencies = ["curl_cffi>=0.17.0"]
 
 [project.optional-dependencies]
 parsers = [
-    "lxml",
-    "html2text",
-    "beautifulsoup4"
+    "lxml>=6.1.0",
+    "html2text>=2025.4.15",
+    "beautifulsoup4>=4.13.0",
+    # Not imported directly: floors for beautifulsoup4's CSS selector engine to pick up security fixes
+    "soupsieve>=4.0.0; python_full_version >= '3.11.5'",
+    "soupsieve>=2.10.0; python_full_version < '3.11.5'",
 ]
 
 [tool.setuptools.packages.find]
@@ -41,8 +44,8 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
-    "lxml>=6.0.0",
-    "pytest>=8.4.2",
+    "lxml>=6.1.0",
+    "pytest>=9.0.3",
     "pytest-asyncio>=1.2.0",
-    "notebook>=7.4.4",
+    "notebook>=7.6.3",
 ]

@@ -24,8 +24,10 @@ UA_PATTERN = re.compile(
 # --- The generated identity on its own ---
 
 
-def test_impersonates_the_newest_chrome_curl_cffi_ships():
-    assert IMPERSONATE == 'chrome'
+def test_impersonates_the_newest_chrome_curl_cffi_ships_on_macos():
+    from curl_cffi.requests.impersonate import REAL_TARGET_MAP
+
+    assert IMPERSONATE == f'{REAL_TARGET_MAP["chrome"]}_macos'
 
 
 def test_version_resolves_to_the_alias_target():

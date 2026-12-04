@@ -25,8 +25,20 @@ RETRYABLE_STATUS_CODES = {
 }
 
 
-# curl_cffi resolves 'chrome' to the newest Chrome it ships.
-IMPERSONATE = 'chrome'
+def impersonate_target() -> str:
+    # curl_cffi resolves 'chrome' to its newest Chrome, which may be a Windows profile.
+    # Prefer that version's macOS profile so curl_cffi's own headers match the macOS identity we send.
+    # REAL_TARGET_MAP is private, so fall back to plain 'chrome' if it ever moves.
+    try:
+        from curl_cffi.requests.impersonate import REAL_TARGET_MAP, BrowserType
+
+        macos_target = f'{REAL_TARGET_MAP["chrome"]}_macos'
+        return macos_target if macos_target in BrowserType.__members__ else 'chrome'
+    except Exception:
+        return 'chrome'
+
+
+IMPERSONATE = impersonate_target()
 
 
 def impersonated_chrome_version() -> int | None:
@@ -34,7 +46,8 @@ def impersonated_chrome_version() -> int | None:
     try:
         from curl_cffi.requests.impersonate import REAL_TARGET_MAP
 
-        match = re.search(r'\d+', REAL_TARGET_MAP[IMPERSONATE])
+        target = REAL_TARGET_MAP.get(IMPERSONATE, IMPERSONATE)
+        match = re.search(r'\d+', target)
         return int(match.group()) if match else None
     except Exception:
         return None
