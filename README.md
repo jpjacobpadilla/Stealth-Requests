@@ -10,8 +10,8 @@
 ### Features
 - **Realistic HTTP Requests:**
     - Mimics Chrome browser for undetected scraping using [curl_cffi](https://curl-cffi.readthedocs.io/en/latest/)
-    - Automatically rotates User Agents between requests
-    - Tracks and updates the `Referer` header to simulate realistic request chains
+    - Sends a consistent macOS Chrome User-Agent and client hints that match the impersonated browser
+    - Tracks and updates the `Referer` header to simulate realistic request chains (following Chrome's default referrer policy, so full URLs never leak to other sites)
     - Built-in retry logic for failed requests (e.g. 429, 503, 522)
 - **Faster and Easier Parsing:**
     - Extract emails, phone numbers, images, and links from responses
