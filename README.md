@@ -4,7 +4,7 @@
 
 <h1 align="center">The Easiest Way to Scrape the Web</h1>
 
-<p align="center"><a href="https://github.com/jpjacobpadilla/stealth-requests/blob/main/LICENSE"><img src="https://img.shields.io/github/license/jpjacobpadilla/stealth-requests.svg?color=97ca00"></a> <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-97ca00" alt="Python 3.10+"></a> <a href="https://pypi.org/project/stealth-requests/"><img alt="PyPI" src="https://img.shields.io/pypi/v/stealth-requests.svg?color=97ca00"></a> <a href="https://pepy.tech/project/stealth-requests"><img alt="PyPI installs" src="https://static.pepy.tech/personalized-badge/stealth-requests?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=GREEN&left_text=pypi%20installs"></a></p>
+<p align="center"><a href="https://github.com/jpjacobpadilla/stealth-requests/blob/main/LICENSE"><img src="https://img.shields.io/github/license/jpjacobpadilla/stealth-requests.svg?color=97ca00"></a> <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11%2B-97ca00" alt="Python 3.11+"></a> <a href="https://pypi.org/project/stealth-requests/"><img alt="PyPI" src="https://img.shields.io/pypi/v/stealth-requests.svg?color=97ca00"></a> <a href="https://pepy.tech/project/stealth-requests"><img alt="PyPI installs" src="https://static.pepy.tech/personalized-badge/stealth-requests?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=GREEN&left_text=pypi%20installs"></a></p>
 
 
 ### Features

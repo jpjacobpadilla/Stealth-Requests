@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stealth-requests"
-version = "2.1.0"
+version = "2.2.0"
 description = "Undetected web-scraping & seamless HTML parsing in Python!"
 readme = { file = "README.md", content-type = "text/markdown" }
-requires-python = ">=3.10"
+requires-python = ">=3.11.5"
 license = { text = "MIT" }
 authors = [
     { name = "Jacob Padilla", email = "stealth-requests@jacobpadilla.com" }
@@ -22,9 +22,8 @@ parsers = [
     "lxml>=6.1.0",
     "html2text>=2025.4.15",
     "beautifulsoup4>=4.13.0",
-    # Not imported directly: floors for beautifulsoup4's CSS selector engine to pick up security fixes
-    "soupsieve>=4.0.0; python_full_version >= '3.11.5'",
-    "soupsieve>=2.10.0; python_full_version < '3.11.5'",
+    # Not imported directly: floor for beautifulsoup4's CSS selector engine to pick up security fixes
+    "soupsieve>=4.0.0",
 ]
 
 [tool.setuptools.packages.find]
