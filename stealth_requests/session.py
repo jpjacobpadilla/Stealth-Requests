@@ -1,7 +1,7 @@
 import re
 import time
 import asyncio
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import urljoin, urlparse, urlunparse
 from functools import partialmethod
 
 from .response import StealthResponse
@@ -58,6 +58,24 @@ def identity() -> dict[str, str]:
     return {'User-Agent': user_agent, 'Sec-CH-UA-Platform': PLATFORM_HINT}
 
 
+def referer(previous_url: str | None, url: str) -> dict[str, str]:
+    # Follow Chrome's default strict-origin-when-cross-origin policy: the full URL (minus the query)
+    # only goes back to the same origin, other sites get just the origin, and HTTP gets nothing after HTTPS.
+    if not previous_url:
+        return {}
+
+    previous, target = urlparse(previous_url), urlparse(url)
+    if previous.scheme == 'https' and target.scheme != 'https':
+        return {}
+
+    # Never send credentials embedded in the URL (https://user:pass@host)
+    netloc = previous.netloc.rpartition('@')[2]
+    if (previous.scheme, netloc.lower()) == (target.scheme, target.netloc.rpartition('@')[2].lower()):
+        return {'Referer': urlunparse(previous._replace(netloc=netloc, query='', fragment=''))}
+
+    return {'Referer': f'{previous.scheme}://{netloc}/'}
+
+
 class BaseStealthSession:
     def __init__(self, **kwargs):
         timeout = kwargs.pop('timeout', 30)
@@ -70,6 +88,9 @@ class BaseStealthSession:
 
         super().__init__(impersonate=IMPERSONATE, timeout=timeout, headers=headers, **kwargs)
 
+    def _absolute_url(self, url: str) -> str:
+        return urljoin(self.base_url, url) if self.base_url else url
+
 
 class StealthSession(BaseStealthSession, Session):
     def __init__(self, *args, **kwargs):
@@ -78,8 +99,8 @@ class StealthSession(BaseStealthSession, Session):
     def request(self, method: HttpMethod, url: str, *args, retry: int = 0, **kwargs) -> StealthResponse:
         assert retry >= 0
 
-        referer = {'Referer': self.last_request_url} if self.last_request_url else {}
-        extra_headers = referer | kwargs.pop('headers', {})
+        url = self._absolute_url(url)
+        extra_headers = referer(self.last_request_url, url) | kwargs.pop('headers', {})
 
         start = time.perf_counter()
         for attempt in range(retry + 1):
@@ -92,8 +113,7 @@ class StealthSession(BaseStealthSession, Session):
             time.sleep(RETRY_DELAY)
         elapsed = time.perf_counter() - start
 
-        parsed = urlparse(url)
-        self.last_request_url = urlunparse(parsed._replace(query='', fragment=''))
+        self.last_request_url = url
 
         return StealthResponse(resp, elapsed)
 
@@ -113,8 +133,8 @@ class AsyncStealthSession(BaseStealthSession, AsyncSession):
     async def request(self, method: HttpMethod, url: str, *args, retry: int = 0, **kwargs) -> StealthResponse:
         assert retry >= 0
 
-        referer = {'Referer': self.last_request_url} if self.last_request_url else {}
-        extra_headers = referer | kwargs.pop('headers', {})
+        url = self._absolute_url(url)
+        extra_headers = referer(self.last_request_url, url) | kwargs.pop('headers', {})
 
         start = time.perf_counter()
         for attempt in range(retry + 1):
@@ -127,8 +147,7 @@ class AsyncStealthSession(BaseStealthSession, AsyncSession):
             await asyncio.sleep(RETRY_DELAY)
         elapsed = time.perf_counter() - start
 
-        parsed = urlparse(url)
-        self.last_request_url = urlunparse(parsed._replace(query='', fragment=''))
+        self.last_request_url = url
 
         return StealthResponse(resp, elapsed)
 
